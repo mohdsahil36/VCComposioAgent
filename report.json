@@ -1,0 +1,321 @@
+{
+  "timestamp": "2026-03-27T19:44:17.008Z",
+  "total_endpoints": 16,
+  "results": [
+    {
+      "tool_slug": "GMAIL_LIST_MESSAGES",
+      "method": "GET",
+      "path": "/gmail/v1/users/me/messages",
+      "status": "valid",
+      "http_status_code": 200,
+      "response_summary": "GMAIL_LIST_MESSAGES: Success (200)",
+      "response_body": "{\"messages\":[{\"id\":\"19d30d313f2e5d96\",\"threadId\":\"19d30d313f2e5d96\"},{\"id\":\"19d30b0d9ebf76c2\",\"threadId\":\"19d30b071d335194\"},{\"id\":\"19d30b071d335194\",\"threadId\":\"19d30b071d335194\"},{\"id\":\"19d271152d2f9cf3\",\"threadId\":\"19d271152d2f9cf3\"},{\"id\":\"19d26a8aa1c880ae\",\"threadId\":\"19d26a8aa1c880ae\"},{\"id\":\"19d267f54cb71ed7\",\"threadId\":\"19d267f54cb71ed7\"},{\"id\":\"19d124a3dbfc7398\",\"threadId\":\"19d124a3dbfc7398\"},{\"id\":\"19d032fa2bf86726\",\"threadId\":\"19d032fa2bf86726\"},{\"id\":\"19ce96bcf91bf67c\",\"threadId\":\"19ce96bcf91bf67c\"},{\"id\":\"19cdf26ff845c18f\",\"threadId\":\"19cdf26ff845c18f\"},{\"id\":\"19cc069292858741\",\"threadId\":\"19cc069292858741\"},{\"id\":\"19cbb27f764dcfdb\",\"threadId\":\"19cbb27f764dcfdb\"},{\"id\":\"19cb5466138d7830\",\"threadId\":\"19cb5466138d7830\"},{\"id\":\"19c729100851d699\",\"threadId\":\"19c729100851d699\"},{\"i...(truncated)",
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.readonly"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GMAIL_GET_MESSAGE",
+      "method": "GET",
+      "path": "/gmail/v1/users/me/messages/{messageId}",
+      "status": "valid",
+      "http_status_code": 200,
+      "response_summary": "GMAIL_GET_MESSAGE: Success (200)",
+      "response_body": "{\"id\":\"19d30d313f2e5d96\",\"threadId\":\"19d30d313f2e5d96\",\"labelIds\":[\"UNREAD\",\"SENT\",\"INBOX\"],\"snippet\":\"Sends the specified message to the recipients in the To, Cc, and Bcc headers.\",\"payload\":{\"partId\":\"\",\"mimeType\":\"text/plain\",\"filename\":\"\",\"headers\":[{\"name\":\"Received\",\"value\":\"from 511566560828 named unknown by gmailapi.google.com with HTTPREST; Fri, 27 Mar 2026 14:43:52 -0500\"},{\"name\":\"Received\",\"value\":\"from 511566560828 named unknown by gmailapi.google.com with HTTPREST; Fri, 27 Mar 2026 14:43:52 -0500\"},{\"name\":\"To\",\"value\":\"mohdsahilsiddiqui39@gmail.com\"},{\"name\":\"Subject\",\"value\":\"GMAIL_SEND_MESSAGE\"},{\"name\":\"Date\",\"value\":\"Fri, 27 Mar 2026 14:43:52 -0500\"},{\"name\":\"Message-Id\",\"value\":\"<CAPhwnQyC+pCxiHG7ba8AKb0C0WPj795USV1SmR41BgNcuXb0-A@mail.gmail.com>\"},{\"name\":\"From\",\"value...(truncated)",
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.readonly"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GMAIL_SEND_MESSAGE",
+      "method": "POST",
+      "path": "/gmail/v1/users/me/messages/send",
+      "status": "valid",
+      "http_status_code": 200,
+      "response_summary": "GMAIL_SEND_MESSAGE: Success (200)",
+      "response_body": {
+        "id": "19d30d35eafda6d2",
+        "threadId": "19d30d35eafda6d2",
+        "labelIds": [
+          "UNREAD",
+          "SENT",
+          "INBOX"
+        ]
+      },
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.send"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GMAIL_LIST_LABELS",
+      "method": "GET",
+      "path": "/gmail/v1/users/me/labels",
+      "status": "valid",
+      "http_status_code": 200,
+      "response_summary": "GMAIL_LIST_LABELS: Success (200)",
+      "response_body": "{\"labels\":[{\"id\":\"CHAT\",\"name\":\"CHAT\",\"messageListVisibility\":\"hide\",\"labelListVisibility\":\"labelHide\",\"type\":\"system\"},{\"id\":\"SENT\",\"name\":\"SENT\",\"type\":\"system\"},{\"id\":\"INBOX\",\"name\":\"INBOX\",\"type\":\"system\"},{\"id\":\"IMPORTANT\",\"name\":\"IMPORTANT\",\"messageListVisibility\":\"hide\",\"labelListVisibility\":\"labelHide\",\"type\":\"system\"},{\"id\":\"TRASH\",\"name\":\"TRASH\",\"messageListVisibility\":\"hide\",\"labelListVisibility\":\"labelHide\",\"type\":\"system\"},{\"id\":\"DRAFT\",\"name\":\"DRAFT\",\"type\":\"system\"},{\"id\":\"SPAM\",\"name\":\"SPAM\",\"messageListVisibility\":\"hide\",\"labelListVisibility\":\"labelHide\",\"type\":\"system\"},{\"id\":\"CATEGORY_FORUMS\",\"name\":\"CATEGORY_FORUMS\",\"messageListVisibility\":\"hide\",\"labelListVisibility\":\"labelHide\",\"type\":\"system\"},{\"id\":\"CATEGORY_UPDATES\",\"name\":\"CATEGORY_UPDATES\",\"messageListVisibility\"...(truncated)",
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.labels"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GMAIL_GET_PROFILE",
+      "method": "GET",
+      "path": "/gmail/v1/users/me/profile",
+      "status": "valid",
+      "http_status_code": 200,
+      "response_summary": "GMAIL_GET_PROFILE: Success (200)",
+      "response_body": {
+        "emailAddress": "mohdsahilsiddiqui39@gmail.com",
+        "messagesTotal": 153,
+        "threadsTotal": 149,
+        "historyId": "21799"
+      },
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.readonly"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GMAIL_CREATE_DRAFT",
+      "method": "POST",
+      "path": "/gmail/v1/users/me/drafts",
+      "status": "valid",
+      "http_status_code": 200,
+      "response_summary": "GMAIL_CREATE_DRAFT: Success (200)",
+      "response_body": {
+        "id": "r112513816924072458",
+        "message": {
+          "id": "19d30d364b129bab",
+          "threadId": "19d30d364b129bab",
+          "labelIds": [
+            "DRAFT"
+          ]
+        }
+      },
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.compose"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GMAIL_LIST_THREADS",
+      "method": "GET",
+      "path": "/gmail/v1/users/me/threads",
+      "status": "valid",
+      "http_status_code": 200,
+      "response_summary": "GMAIL_LIST_THREADS: Success (200)",
+      "response_body": "{\"threads\":[{\"id\":\"19d30d364b129bab\",\"snippet\":\"Creates a new draft with the DRAFT label.\",\"historyId\":\"21805\"},{\"id\":\"19d30d35eafda6d2\",\"snippet\":\"Sends the specified message to the recipients in the To, Cc, and Bcc headers.\",\"historyId\":\"21802\"},{\"id\":\"19d30d313f2e5d96\",\"snippet\":\"Sends the specified message to the recipients in the To, Cc, and Bcc headers.\",\"historyId\":\"21734\"},{\"id\":\"19d30b071d335194\",\"snippet\":\"You allowed Composio access to some of your Google Account data mohdsahilsiddiqui39@gmail.com If you didn&#39;t allow Composio access to some of your Google Account data, someone else may be trying to\",\"historyId\":\"20837\"},{\"id\":\"19d271152d2f9cf3\",\"snippet\":\"Review a summary of what&#39;s changing ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌...(truncated)",
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.readonly"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GMAIL_TRASH_MESSAGE",
+      "method": "POST",
+      "path": "/gmail/v1/users/me/messages/{messageId}/trash",
+      "status": "valid",
+      "http_status_code": 200,
+      "response_summary": "GMAIL_TRASH_MESSAGE: Success (200)",
+      "response_body": {
+        "id": "19d30d364b129bab",
+        "threadId": "19d30d364b129bab",
+        "labelIds": [
+          "DRAFT",
+          "TRASH"
+        ]
+      },
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.modify"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GMAIL_LIST_FOLDERS",
+      "method": "GET",
+      "path": "/gmail/v1/users/me/folders",
+      "status": "invalid_endpoint",
+      "http_status_code": 404,
+      "response_summary": "GMAIL_LIST_FOLDERS: Not found (404)",
+      "response_body": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 404 (Not Found)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-width:772px){body{background:none;margin-top:0;max-width:none;padding-right:0}}#logo{background:url(//www.google.com/images/branding/googlelogo/1x/googlelogo_color_150x54dp.png) no-repeat;margin-left:-5px}...(truncated)",
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.readonly"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GMAIL_ARCHIVE_MESSAGE",
+      "method": "POST",
+      "path": "/gmail/v1/users/me/messages/{messageId}/archive",
+      "status": "invalid_endpoint",
+      "http_status_code": 404,
+      "response_summary": "GMAIL_ARCHIVE_MESSAGE: Not found (404)",
+      "response_body": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 404 (Not Found)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-width:772px){body{background:none;margin-top:0;max-width:none;padding-right:0}}#logo{background:url(//www.google.com/images/branding/googlelogo/1x/googlelogo_color_150x54dp.png) no-repeat;margin-left:-5px}...(truncated)",
+      "required_scopes": [
+        "https://www.googleapis.com/auth/gmail.modify"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GOOGLECALENDAR_LIST_EVENTS",
+      "method": "GET",
+      "path": "/calendar/v3/calendars/primary/events",
+      "status": "insufficient_scopes",
+      "http_status_code": 403,
+      "response_summary": "GOOGLECALENDAR_LIST_EVENTS: Forbidden (403)",
+      "response_body": {
+        "error": {
+          "code": 403,
+          "message": "Request had insufficient authentication scopes.",
+          "errors": [
+            {
+              "message": "Insufficient Permission",
+              "domain": "global",
+              "reason": "insufficientPermissions"
+            }
+          ],
+          "status": "PERMISSION_DENIED",
+          "details": [
+            {
+              "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+              "reason": "ACCESS_TOKEN_SCOPE_INSUFFICIENT",
+              "domain": "googleapis.com",
+              "metadata": {
+                "method": "calendar.v3.Events.List",
+                "service": "calendar-json.googleapis.com"
+              }
+            }
+          ]
+        }
+      },
+      "required_scopes": [
+        "https://www.googleapis.com/auth/calendar.readonly"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GOOGLECALENDAR_CREATE_EVENT",
+      "method": "POST",
+      "path": "/calendar/v3/calendars/primary/events",
+      "status": "insufficient_scopes",
+      "http_status_code": 403,
+      "response_summary": "GOOGLECALENDAR_CREATE_EVENT: Forbidden (403)",
+      "response_body": {
+        "error": {
+          "code": 403,
+          "message": "Request had insufficient authentication scopes.",
+          "errors": [
+            {
+              "message": "Insufficient Permission",
+              "domain": "global",
+              "reason": "insufficientPermissions"
+            }
+          ],
+          "status": "PERMISSION_DENIED",
+          "details": [
+            {
+              "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+              "reason": "ACCESS_TOKEN_SCOPE_INSUFFICIENT",
+              "domain": "googleapis.com",
+              "metadata": {
+                "service": "calendar-json.googleapis.com",
+                "method": "calendar.v3.Events.Insert"
+              }
+            }
+          ]
+        }
+      },
+      "required_scopes": [
+        "https://www.googleapis.com/auth/calendar.events"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GOOGLECALENDAR_GET_EVENT",
+      "method": "GET",
+      "path": "/calendar/v3/calendars/primary/events/{eventId}",
+      "status": "insufficient_scopes",
+      "http_status_code": 403,
+      "response_summary": "GOOGLECALENDAR_GET_EVENT: Create event returned 403 — insufficient scopes (dependency) (needs eventId)",
+      "response_body": "",
+      "required_scopes": [
+        "https://www.googleapis.com/auth/calendar.readonly"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GOOGLECALENDAR_LIST_CALENDARS",
+      "method": "GET",
+      "path": "/calendar/v3/users/me/calendarList",
+      "status": "insufficient_scopes",
+      "http_status_code": 403,
+      "response_summary": "GOOGLECALENDAR_LIST_CALENDARS: Forbidden (403)",
+      "response_body": {
+        "error": {
+          "code": 403,
+          "message": "Request had insufficient authentication scopes.",
+          "errors": [
+            {
+              "message": "Insufficient Permission",
+              "domain": "global",
+              "reason": "insufficientPermissions"
+            }
+          ],
+          "status": "PERMISSION_DENIED",
+          "details": [
+            {
+              "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+              "reason": "ACCESS_TOKEN_SCOPE_INSUFFICIENT",
+              "domain": "googleapis.com",
+              "metadata": {
+                "service": "calendar-json.googleapis.com",
+                "method": "calendar.v3.CalendarList.List"
+              }
+            }
+          ]
+        }
+      },
+      "required_scopes": [
+        "https://www.googleapis.com/auth/calendar.readonly"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GOOGLECALENDAR_DELETE_EVENT",
+      "method": "DELETE",
+      "path": "/calendar/v3/calendars/primary/events/{eventId}",
+      "status": "insufficient_scopes",
+      "http_status_code": 403,
+      "response_summary": "GOOGLECALENDAR_DELETE_EVENT: Create event returned 403 — insufficient scopes (dependency) (needs eventId)",
+      "response_body": "",
+      "required_scopes": [
+        "https://www.googleapis.com/auth/calendar.events"
+      ],
+      "available_scopes": []
+    },
+    {
+      "tool_slug": "GOOGLECALENDAR_LIST_REMINDERS",
+      "method": "GET",
+      "path": "/calendar/v3/calendars/primary/reminders",
+      "status": "invalid_endpoint",
+      "http_status_code": 404,
+      "response_summary": "GOOGLECALENDAR_LIST_REMINDERS: Not found (404)",
+      "response_body": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 404 (Not Found)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-width:772px){body{background:none;margin-top:0;max-width:none;padding-right:0}}#logo{background:url(//www.google.com/images/branding/googlelogo/1x/googlelogo_color_150x54dp.png) no-repeat;margin-left:-5px}...(truncated)",
+      "required_scopes": [
+        "https://www.googleapis.com/auth/calendar.readonly"
+      ],
+      "available_scopes": []
+    }
+  ],
+  "summary": {
+    "valid": 8,
+    "invalid_endpoint": 3,
+    "insufficient_scopes": 5,
+    "error": 0
+  }
+}

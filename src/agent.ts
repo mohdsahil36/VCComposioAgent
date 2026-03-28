@@ -7,12 +7,13 @@ import type {
   TestReport,
 } from "./types";
 
+//method definitions for the endpoints
 type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 
+// function to shorten the body of the response object
 function truncateBody(body: unknown, maxLen = 800): unknown {
   if (body === null || body === undefined) return body;
-  const s =
-    typeof body === "string" ? body : JSON.stringify(body);
+  const s = typeof body === "string" ? body : JSON.stringify(body);
   if (s.length <= maxLen) {
     return typeof body === "string" || typeof body === "number"
       ? body
@@ -46,6 +47,7 @@ function classifyHttpStatus(status: number | null): {
   return { endpointStatus: "error", summary: `HTTP ${status}` };
 }
 
+// function to create the body of the email message , to- the recipient , subject - the subject of the email, bodyText- the content of the email
 function rfc2822Raw(to: string, subject: string, bodyText: string): string {
   const msg = [`To: ${to}`, `Subject: ${subject}`, "", bodyText].join("\r\n");
   return Buffer.from(msg)
@@ -55,16 +57,17 @@ function rfc2822Raw(to: string, subject: string, bodyText: string): string {
     .replace(/=+$/, "");
 }
 
-/** Record when bootstrap could not resolve a path param (for dependent endpoint classification). */
+// when the path cannot be answered , this function will be used to tell which enpoint is failing
 type DependencyFailure = Record<
   string,
   { status: number | null; reason: string }
 >;
 
+// this function will be used to test an endpoint which has a not real but placeholder values , so that it can be classified as a error or what should it be shown as in the error report generated
 function resolveSkippedEndpoint(
   missing: string[],
   depFailure: DependencyFailure,
-  toolSlug: string
+  toolSlug: string,
 ): {
   status: EndpointStatus;
   http_status_code: number | null;
@@ -72,7 +75,9 @@ function resolveSkippedEndpoint(
 } {
   const candidates = missing
     .map((m) => depFailure[m])
-    .filter((d): d is { status: number | null; reason: string } => d !== undefined);
+    .filter(
+      (d): d is { status: number | null; reason: string } => d !== undefined,
+    );
   const hit =
     candidates.find((c) => c.status === 403) ??
     candidates.find((c) => c.status === 404) ??
@@ -100,10 +105,11 @@ function resolveSkippedEndpoint(
   };
 }
 
+// replace the placeholder values with the actual values which the user has provided to be sent / added/ updated/ deleted
 function substitutePathParams(
   pathTemplate: string,
   pathDefs: ParameterDef[],
-  pathValues: Record<string, string | undefined>
+  pathValues: Record<string, string | undefined>,
 ): { path: string; missing: string[] } {
   const missing: string[] = [];
   let path = pathTemplate;
@@ -117,7 +123,7 @@ function substitutePathParams(
   return { path, missing };
 }
 
-/** All `{name}` path tokens referenced across endpoint definitions. */
+//  All `{name}` path tokens referenced across endpoint definitions
 function collectPathParamNames(endpoints: EndpointDefinition[]): Set<string> {
   const names = new Set<string>();
   for (const ep of endpoints) {
@@ -132,21 +138,21 @@ function pathNeedsParam(path: string, name: string): boolean {
   return path.includes(`{${name}}`);
 }
 
-/** GET list resource: path ends with /messages and has no path placeholders. */
+//  GET list resource: path ends with /messages and has no path placeholders.
 function findListMessagesEndpoint(
-  endpoints: EndpointDefinition[]
+  endpoints: EndpointDefinition[],
 ): EndpointDefinition | undefined {
   return endpoints.find(
     (e) =>
       e.method.toUpperCase() === "GET" &&
       !e.path.includes("{") &&
-      e.path.endsWith("/messages")
+      e.path.endsWith("/messages"),
   );
 }
 
-/** GET list events: path ends with /events, no placeholders, optional time window in schema. */
+//  GET list events: path ends with /events, no placeholders, optional time window in schema
 function findListEventsEndpoint(
-  endpoints: EndpointDefinition[]
+  endpoints: EndpointDefinition[],
 ): EndpointDefinition | undefined {
   return endpoints.find(
     (e) =>
@@ -154,19 +160,19 @@ function findListEventsEndpoint(
       !e.path.includes("{") &&
       e.path.endsWith("/events") &&
       e.parameters.query.some((q) => q.name === "timeMin") &&
-      e.parameters.query.some((q) => q.name === "timeMax")
+      e.parameters.query.some((q) => q.name === "timeMax"),
   );
 }
 
-/** POST create child under .../events without {eventId} in path. */
+// POST create child under .../events without {eventId} in path.
 function findCreateEventEndpoint(
-  endpoints: EndpointDefinition[]
+  endpoints: EndpointDefinition[],
 ): EndpointDefinition | undefined {
   return endpoints.find(
     (e) =>
       e.method.toUpperCase() === "POST" &&
       e.path.includes("/events") &&
-      !pathNeedsParam(e.path, "eventId")
+      !pathNeedsParam(e.path, "eventId"),
   );
 }
 
@@ -177,7 +183,7 @@ async function bootstrapMissingPathValues(
   pathValues: Record<string, string | undefined>,
   paramsNeeded: Set<string>,
   userEmail: string,
-  depFailure: DependencyFailure
+  depFailure: DependencyFailure,
 ): Promise<void> {
   if (paramsNeeded.has("messageId") && !pathValues.messageId) {
     const listEp = findListMessagesEndpoint(endpoints);
@@ -193,13 +199,7 @@ async function bootstrapMissingPathValues(
         const http = readStatus(res);
         const data = normalizeResponseData((res as ProxyResult).data);
         if (typeof http === "number" && http >= 200 && http < 300) {
-          mergeIdsFromResponse(
-            listEp,
-            "GET",
-            data,
-            pathValues,
-            paramsNeeded
-          );
+          mergeIdsFromResponse(listEp, "GET", data, pathValues, paramsNeeded);
         }
         if (!pathValues.messageId && typeof http === "number") {
           if (http === 403) {
@@ -229,7 +229,7 @@ async function bootstrapMissingPathValues(
         console.log(
           "[agent] bootstrap list messages",
           http,
-          pathValues.messageId ? `messageId=${pathValues.messageId}` : "no id"
+          pathValues.messageId ? `messageId=${pathValues.messageId}` : "no id",
         );
       } catch (e) {
         console.log("[agent] bootstrap list messages failed", e);
@@ -252,18 +252,12 @@ async function bootstrapMissingPathValues(
         listHttp = readStatus(res);
         const data = normalizeResponseData((res as ProxyResult).data);
         if (typeof listHttp === "number" && listHttp >= 200 && listHttp < 300) {
-          mergeIdsFromResponse(
-            listEv,
-            "GET",
-            data,
-            pathValues,
-            paramsNeeded
-          );
+          mergeIdsFromResponse(listEv, "GET", data, pathValues, paramsNeeded);
         }
         console.log(
           "[agent] bootstrap list events",
           listHttp,
-          pathValues.eventId ? `eventId=${pathValues.eventId}` : "no id"
+          pathValues.eventId ? `eventId=${pathValues.eventId}` : "no id",
         );
       } catch (e) {
         console.log("[agent] bootstrap list events failed", e);
@@ -294,13 +288,13 @@ async function bootstrapMissingPathValues(
               "POST",
               data,
               pathValues,
-              paramsNeeded
+              paramsNeeded,
             );
           }
           console.log(
             "[agent] bootstrap create event",
             createHttp,
-            pathValues.eventId ? `eventId=${pathValues.eventId}` : "no id"
+            pathValues.eventId ? `eventId=${pathValues.eventId}` : "no id",
           );
         } catch (e) {
           console.log("[agent] bootstrap create event failed", e);
@@ -356,7 +350,7 @@ async function bootstrapMissingPathValues(
 
 /** If schema lists both timeMin and timeMax, send a bounded window (RFC3339). */
 function buildQueryParameters(
-  ep: EndpointDefinition
+  ep: EndpointDefinition,
 ): Array<{ in: "query" | "header"; name: string; value: string | number }> {
   const qdefs = ep.parameters.query;
   const hasMin = qdefs.some((q) => q.name === "timeMin");
@@ -373,7 +367,7 @@ function buildQueryParameters(
     const end = new Date(now.getTime() + 24 * 60 * 60 * 1000);
     out.push(
       { in: "query", name: "timeMin", value: now.toISOString() },
-      { in: "query", name: "timeMax", value: end.toISOString() }
+      { in: "query", name: "timeMax", value: end.toISOString() },
     );
   }
 
@@ -410,7 +404,7 @@ function defaultQueryValue(q: ParameterDef): string | number {
 
 function buildRequestBody(
   ep: EndpointDefinition,
-  ctx: { userEmail: string }
+  ctx: { userEmail: string },
 ): Record<string, unknown> | undefined {
   const method = ep.method.toUpperCase();
   if (method !== "POST" && method !== "PUT" && method !== "PATCH") {
@@ -440,13 +434,13 @@ function buildRequestBody(
 function bodyFieldValue(
   field: ParameterDef,
   ep: EndpointDefinition,
-  ctx: { userEmail: string }
+  ctx: { userEmail: string },
 ): unknown {
   if (field.name === "raw" && field.type === "string") {
     return rfc2822Raw(
       ctx.userEmail,
       ep.tool_slug,
-      ep.description.slice(0, 500)
+      ep.description.slice(0, 500),
     );
   }
   if (field.name === "message" && field.type === "object") {
@@ -454,7 +448,7 @@ function bodyFieldValue(
       raw: rfc2822Raw(
         ctx.userEmail,
         ep.tool_slug,
-        ep.description.slice(0, 500)
+        ep.description.slice(0, 500),
       ),
     };
   }
@@ -500,7 +494,7 @@ function mergeIdsFromResponse(
   method: string,
   data: unknown,
   pathValues: Record<string, string | undefined>,
-  paramsNeeded: Set<string>
+  paramsNeeded: Set<string>,
 ): void {
   const d = data as Record<string, unknown> | null | undefined;
   if (!d || typeof d !== "object") return;
@@ -587,8 +581,7 @@ export async function runAgent(params: {
 
   let userEmail = "me@local";
   const profileEp = params.endpoints.find(
-    (e) =>
-      e.method.toUpperCase() === "GET" && e.path.endsWith("/profile")
+    (e) => e.method.toUpperCase() === "GET" && e.path.endsWith("/profile"),
   );
   if (profileEp) {
     try {
@@ -621,7 +614,7 @@ export async function runAgent(params: {
     pathValues,
     paramsNeeded,
     userEmail,
-    depFailure
+    depFailure,
   );
 
   const results: EndpointReport[] = [];
@@ -631,7 +624,7 @@ export async function runAgent(params: {
     const { path: resolvedPath, missing } = substitutePathParams(
       ep.path,
       ep.parameters.path,
-      pathValues
+      pathValues,
     );
 
     let http_status_code: number | null = null;
@@ -649,7 +642,7 @@ export async function runAgent(params: {
         "[agent] skip (missing path)",
         ep.tool_slug,
         missing.join(","),
-        skipped.status
+        skipped.status,
       );
     } else {
       const queryParams = buildQueryParameters(ep);
@@ -727,10 +720,9 @@ export async function runAgent(params: {
           message?: string;
           body?: unknown;
         };
-        http_status_code =
-          typeof e.status === "number" ? e.status : null;
+        http_status_code = typeof e.status === "number" ? e.status : null;
         response_body = truncateBody(
-          e.body ?? (err instanceof Error ? err.message : String(err))
+          e.body ?? (err instanceof Error ? err.message : String(err)),
         );
         if (http_status_code !== null) {
           const c = classifyHttpStatus(http_status_code);
